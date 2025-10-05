@@ -1,5 +1,5 @@
 // API service using fetch instead of axios to avoid dependency issues
-import { Ruangan, ApiResponse, ApiError } from '../types/api';
+import { Ruangan, Dokter, Pasien, ApiResponse, ApiError } from '../types/api';
 
 // For React Native development, use your computer's IP address
 // Replace with your actual IP address based on your setup
@@ -156,6 +156,132 @@ export const ruanganAPI = {
         throw new Error(error.message);
       }
       throw new Error('Failed to delete ruangan');
+    }
+  }
+};
+
+export const dokterAPI = {
+  // Get all dokter
+  async getAll(): Promise<Dokter[]> {
+    try {
+      console.log('Fetching dokter data...');
+      const response = await apiClient.get<ApiResponse<Dokter[]>>('/dokter');
+      console.log('Response received:', response);
+      return response.data;
+    } catch (error) {
+      console.error('Error in getAll:', error);
+      throw new Error('Failed to fetch dokter data');
+    }
+  },
+
+  // Get single dokter by ID
+  async getById(id: number): Promise<Dokter> {
+    try {
+      const response = await apiClient.get<ApiResponse<Dokter>>(`/dokter/${id}`);
+      return response.data;
+    } catch (error) {
+      throw new Error('Failed to fetch dokter');
+    }
+  },
+
+  // Create new dokter
+  async create(dokter: Omit<Dokter, 'id' | 'created_at' | 'updated_at'>): Promise<Dokter> {
+    try {
+      const response = await apiClient.post<ApiResponse<Dokter>>('/dokter', dokter);
+      return response.data;
+    } catch (error: any) {
+      if (error.message) {
+        throw new Error(error.message);
+      }
+      throw new Error('Failed to create dokter');
+    }
+  },
+
+  // Update dokter
+  async update(id: number, dokter: Partial<Omit<Dokter, 'id' | 'created_at' | 'updated_at'>>): Promise<Dokter> {
+    try {
+      const response = await apiClient.put<ApiResponse<Dokter>>(`/dokter/${id}`, dokter);
+      return response.data;
+    } catch (error: any) {
+      if (error.message) {
+        throw new Error(error.message);
+      }
+      throw new Error('Failed to update dokter');
+    }
+  },
+
+  // Delete dokter
+  async delete(id: number): Promise<void> {
+    try {
+      await apiClient.delete(`/dokter/${id}`);
+    } catch (error: any) {
+      if (error.message) {
+        throw new Error(error.message);
+      }
+      throw new Error('Failed to delete dokter');
+    }
+  }
+};
+
+export const pasienAPI = {
+  // Get all pasien
+  async getAll(): Promise<Pasien[]> {
+    try {
+      console.log('Fetching pasien data...');
+      const response = await apiClient.get<ApiResponse<Pasien[]>>('/pasien');
+      console.log('Response received:', response);
+      return response.data;
+    } catch (error) {
+      console.error('Error in getAll:', error);
+      throw new Error('Failed to fetch pasien data');
+    }
+  },
+
+  // Get single pasien by ID
+  async getById(id: number): Promise<Pasien> {
+    try {
+      const response = await apiClient.get<ApiResponse<Pasien>>(`/pasien/${id}`);
+      return response.data;
+    } catch (error) {
+      throw new Error('Failed to fetch pasien');
+    }
+  },
+
+  // Create new pasien
+  async create(pasien: Omit<Pasien, 'id' | 'created_at' | 'updated_at'>): Promise<Pasien> {
+    try {
+      const response = await apiClient.post<ApiResponse<Pasien>>('/pasien', pasien);
+      return response.data;
+    } catch (error: any) {
+      if (error.message) {
+        throw new Error(error.message);
+      }
+      throw new Error('Failed to create pasien');
+    }
+  },
+
+  // Update pasien
+  async update(id: number, pasien: Partial<Omit<Pasien, 'id' | 'created_at' | 'updated_at'>>): Promise<Pasien> {
+    try {
+      const response = await apiClient.put<ApiResponse<Pasien>>(`/pasien/${id}`, pasien);
+      return response.data;
+    } catch (error: any) {
+      if (error.message) {
+        throw new Error(error.message);
+      }
+      throw new Error('Failed to update pasien');
+    }
+  },
+
+  // Delete pasien
+  async delete(id: number): Promise<void> {
+    try {
+      await apiClient.delete(`/pasien/${id}`);
+    } catch (error: any) {
+      if (error.message) {
+        throw new Error(error.message);
+      }
+      throw new Error('Failed to delete pasien');
     }
   }
 };
